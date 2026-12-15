@@ -117,6 +117,44 @@ footer{background:var(--green);color:#cfd9d2;border:0}
 dialog#lb{border:0;background:transparent;max-width:94vw;max-height:94vh;padding:0;margin:auto}
 dialog#lb::backdrop{background:rgba(8,28,21,.88)}
 dialog#lb img{max-width:94vw;max-height:90vh;border-radius:10px;display:block;cursor:zoom-out}
+
+.bar-end{display:flex;align-items:center;gap:10px}
+.menu{display:none;background:transparent;border:1.5px solid rgba(245,243,232,.5);color:var(--cream);width:42px;height:40px;border-radius:10px;cursor:pointer;place-items:center}
+.menu .ic{width:22px;height:22px}
+.hero h1::after{width:72px!important;-webkit-mask-size:24px 12px!important;mask-size:24px 12px!important}
+@media(max-width:760px){
+  html{scroll-padding-top:70px}
+  .menu{display:grid}
+  header{position:sticky}
+  nav{display:none;position:absolute;top:64px;inset-inline:0;flex-direction:column;gap:0;background:var(--green);border-top:1px solid rgba(245,243,232,.15);box-shadow:0 12px 24px rgba(0,0,0,.25);padding:6px 20px 12px}
+  nav.open{display:flex}
+  nav a{padding:13px 0;font-size:1.05rem;border-bottom:1px solid rgba(245,243,232,.1)}
+  nav a:last-child{border:0}
+  .bar{gap:10px}
+  .logo{font-size:1.15rem}
+  .bar-end .btn{padding:9px 14px}
+  .hero img{min-height:0;height:250px;object-position:58% 50%}
+  .hero{padding-bottom:48px}
+  .hero p{font-size:1.05rem;padding:0 6px}
+  .hero .actions .btn{flex:1 1 100%;justify-content:center;white-space:nowrap}
+  section{padding:44px 0}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc div{padding:16px;border-inline-start:0;border-top:1px solid var(--line)}
+  .svc div:nth-child(-n+2){border-top:0}
+  .svc div:nth-child(even){border-inline-start:1px solid var(--line)}
+  .svc .ic{width:28px;height:28px;margin-bottom:4px}
+  .svc h3{font-size:1rem}.svc p{font-size:.82rem}
+  .grid{grid-template-columns:1fr}
+  .card .thumb{height:104px}.card .thumb .ic{width:54px;height:54px}
+  .works{columns:2 140px;column-gap:10px}
+  .works figure{margin-bottom:10px}
+  .works figcaption{font-size:.78rem;padding:8px 10px;line-height:1.6}
+  .contacts{grid-template-columns:1fr 1fr;gap:10px}
+  .contacts a{padding:14px}
+  .contacts b{font-size:.88rem}
+  iframe{height:260px}
+  .float{display:none}
+}
 </style>
 </head>
 <body>
@@ -144,7 +182,8 @@ dialog#lb img{max-width:94vw;max-height:90vh;border-radius:10px;display:block;cu
   <div class="wrap bar">
     <a class="logo" href="#top"><img src="images/logo.png" alt="" width="40" height="40"> مكتبة الولاية</a>
     <nav><a href="#products">المنتجات</a><a href="#works">أعمالنا</a><a href="#about">نبذة عنا</a><a href="#contact">تواصل معنا</a></nav>
-    <a class="btn" href="https://wa.me/9647885453161" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> واتساب</a>
+    <div class="bar-end"><a class="btn" href="https://wa.me/9647885453161" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> واتساب</a>
+    <button class="menu" type="button" aria-label="القائمة" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
 </header>
 <main id="top">
@@ -319,6 +358,11 @@ dialog#lb img{max-width:94vw;max-height:90vh;border-radius:10px;display:block;cu
 (function(){var d=document.getElementById('lb'),i=d.querySelector('img');
 document.querySelectorAll('.works figure').forEach(function(f){f.addEventListener('click',function(){var m=f.querySelector('img');i.src=m.src;i.alt=m.alt;d.showModal()})});
 d.addEventListener('click',function(){d.close()})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu'),n=document.querySelector('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();
 </script>
 </body>
 </html>
